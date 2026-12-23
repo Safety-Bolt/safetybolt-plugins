@@ -1,0 +1,12 @@
+{
+  "name": "safetybolt",
+  "metadata": { "description": "SafetyBolt measurements and installation analysis" },
+  "owner": { "name": "SafetyBolt" },
+  "plugins": [
+    {
+      "name": "safetybolt",
+      "source": "./plugins/safetybolt",
+      "description": "Explore SafetyBolt installations, download bolt measurements and review alarms."
+    }
+  ]
+}

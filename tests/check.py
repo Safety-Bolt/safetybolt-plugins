@@ -16,7 +16,7 @@ assert entry["source"]["source"] == "local"
 plugin = ROOT / entry["source"]["path"]
 manifest = read(plugin / ".codex-plugin/plugin.json")
 assert market["name"] == entry["name"] == manifest["name"] == "safetybolt"
-assert manifest["version"] == "0.2.1"
+assert manifest["version"] == "0.3.0"
 ui = manifest["interface"]
 assert ui["developerName"] == manifest["author"]["name"]
 assert ui["websiteURL"] == manifest["author"]["url"]
@@ -41,3 +41,18 @@ assert read(plugin / manifest["mcpServers"]) == {
         }
     }
 }
+
+claude, = read(ROOT / ".claude-plugin/marketplace.json")["plugins"]
+assert ROOT / claude["source"] == plugin
+other = read(plugin / ".claude-plugin/plugin.json")
+assert other["name"] == claude["name"] == manifest["name"]
+assert other["version"] == manifest["version"]
+assert read(plugin / other["mcpServers"])["mcpServers"]["safetybolt"] == {
+    "type": "http", "url": "https://api.safety-bolt.com/mcp",
+    "oauth": {"clientId": "safetybolt-mcp-claude-code", "callbackPort": 8766},
+}
+assert (plugin / "skills/safetybolt-download/SKILL.md").read_text().startswith("---\nname: safetybolt-download\n")
+download = (plugin / "skills/safetybolt-download/SKILL.md").read_text()
+for item in ("list_assets", "list_export_channels", "includeDescendants", "create_measurement_export", "get_export_status", "cancel_measurement_export", "downloadUrl", "sha256", "bytes", "https://api.safety-bolt.com"):
+    assert item in download
+assert "download.py" not in download

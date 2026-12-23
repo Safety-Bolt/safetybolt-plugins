@@ -18,3 +18,10 @@ jobs:
           codex plugin marketplace add "$GITHUB_WORKSPACE"
           codex plugin add safetybolt@safetybolt
           codex mcp get safetybolt --json | jq -e '.enabled and .transport.url == "https://api.safety-bolt.com/mcp"'
+      - name: Validate Claude Code marketplace and plugin
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cli" @anthropic-ai/claude-code@2.1.357
+          export PATH="$RUNNER_TEMP/cli/node_modules/.bin:$PATH"
+          export CLAUDE_CONFIG_DIR="$(mktemp -d)"
+          claude plugin validate .
+          claude plugin validate plugins/safetybolt

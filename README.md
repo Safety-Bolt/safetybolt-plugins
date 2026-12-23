@@ -1,10 +1,10 @@
-# SafetyBolt for Codex
+# SafetyBolt for Codex and Claude Code
 
 Explore installations, measurement history and alarms with read-only access.
 The plugin connects to SafetyBolt over Streamable HTTP. Each user signs in
 with their own account and sees data according to their current permissions.
 
-## Install in a workspace
+## Install in a Codex workspace
 
 1. In the workspace admin console, open **Plugins → Marketplaces** and import
    `https://github.com/Safety-Bolt/safetybolt-plugins` from GitHub.
@@ -44,7 +44,63 @@ Complete sign-in in your browser. The public client uses PKCE and a loopback
 callback on port 8765. It requests `mcp:read` for reads and `offline_access`
 for session renewal. Keep credentials and callback URLs out of chats and logs.
 
-## Check the connection
+## Install in Claude Code
+
+In Claude Code run the following commands.
+
+```text
+/plugin marketplace add Safety-Bolt/safetybolt-plugins
+/plugin install safetybolt@safetybolt
+/reload-plugins
+/mcp
+```
+
+Select the SafetyBolt plugin server and authenticate in your browser. The
+public Claude Code client uses the localhost callback on port 8766. Ask
+`/safetybolt:safetybolt-check` to verify access. Use a recent Claude Code
+release. See [Claude Code OAuth setup](https://code.claude.com/docs/en/mcp).
+
+## Download observations
+
+Use a local project approved for storing customer data. Ask
+`$safetybolt-download` in Codex or `/safetybolt:safetybolt-download` in Claude Code.
+
+> Download inductance and internal temperature from the bolts in flange A for
+> the last 90 days to Parquet. Summarize coverage and chart daily means.
+
+SafetyBolt prepares the file on the server. The agent chooses an available
+HTTPS downloader and SHA-256 tool, for example curl and shasum or PowerShell.
+Allow api.safety-bolt.com. No Python, uv, database, or client-side conversion
+is needed for the download. Analysis software is your choice.
+
+The MCP response includes a secret bearer URL. Anyone with the URL can use
+it first, including anyone with access to current tool traces. It expires
+within 60 seconds and permits one GET. Keep the URL out of reports, logs
+and shared chats. Prefer the dashboard for workspaces that record sensitive
+tool arguments. Request a fresh export if the transfer fails. Confirm the file
+size and SHA-256 before use. Local copies remain after access is revoked.
+
+Choose registered assets with list_assets and discover measurements with
+list_export_channels. Both asset-model:read and channel:read are required.
+For a bolt, select the bolt asset and follow its installed channels across
+sensor replacements. Keep installation_id and device_asset_id for tracing
+changes. Select the sensor asset when following the sensor itself.
+Include current structural descendants for a group. Each job covers up to
+100 assets, 90 days and two million channel samples in one tenant.
+
+To stop an export, ask the agent to call cancel_measurement_export with
+the original tenantId and exportId. This revokes the link and releases quota.
+Stopping the host itself may leave the job running until its 15-minute deadline.
+Cancellation cannot recall data the client has received.
+
+Each Parquet row represents one channel sample. Group by asset_id, channel_id
+and unit. Use sample_at for UTC time, value for numbers and value_json for
+selected-frequency gamma. device_id identifies the source. recorded_asset_id
+and installation_id preserve original attribution where available. The same
+sample_id may appear on several channels and on both a sensor and a target.
+Missing values stay null. Archives, state history and full sweeps are excluded.
+
+## Check the connection in Codex
 
 In a new Codex session, ask `$safetybolt-check Check my SafetyBolt connection.`
 The demonstration skill counts accessible tenants for asset and channel reads
@@ -57,5 +113,5 @@ if needed.
 
 ## Validate a checkout
 
-Run `python3 tests/check.py` from the repository root. To test before publication,
+Run `python3 tests/check.py`. To test before publication,
 use the absolute checkout path instead of the GitHub URL in the CLI commands.

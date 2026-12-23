@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "safetybolt": {
+      "type": "http",
+      "url": "https://api.safety-bolt.com/mcp",
+      "oauth": {
+        "clientId": "safetybolt-mcp-claude-code",
+        "callbackPort": 8766
+      }
+    }
+  }
+}

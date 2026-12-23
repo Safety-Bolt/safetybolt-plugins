@@ -1,0 +1,20 @@
+name: Validate marketplace
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tests/check.py
+      - name: Install from a clean Codex profile
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cli" @openai/codex@0.180.0
+          export PATH="$RUNNER_TEMP/cli/node_modules/.bin:$PATH"
+          export CODEX_HOME="$(mktemp -d)"
+          codex plugin marketplace add "$GITHUB_WORKSPACE"
+          codex plugin add safetybolt@safetybolt
+          codex mcp get safetybolt --json | jq -e '.enabled and .transport.url == "https://api.safety-bolt.com/mcp"'

@@ -1,0 +1,30 @@
+{
+  "name": "safetybolt",
+  "version": "0.2.1",
+  "description": "Explore bolted connections, compare sensor readings and review alarms. Open the getting-started guide without signing in, or connect your SafetyBolt account for read-only access to your installations.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "SafetyBolt",
+    "shortDescription": "Bolt measurements and alarms",
+    "defaultPrompt": [
+      "Check my connection.",
+      "Show the getting-started guide.",
+      "Which alarms are active?"
+    ],
+    "longDescription": "Explore bolted connections, compare sensor readings and review alarms. Open the getting-started guide without signing in, or connect your SafetyBolt account for read-only access to your installations.",
+    "developerName": "SafetyBolt",
+    "category": "Productivity",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://www.safety-bolt.com/",
+    "brandColor": "#2E5895",
+    "logo": "./assets/safetybolt.png",
+    "composerIcon": "./assets/safetybolt.png"
+  },
+  "author": {
+    "name": "SafetyBolt",
+    "url": "https://www.safety-bolt.com/"
+  }
+}

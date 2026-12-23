@@ -1,0 +1,11 @@
+{
+  "name": "safetybolt",
+  "interface": { "displayName": "SafetyBolt" },
+  "plugins": [
+    {
+      "name": "safetybolt",
+      "source": { "source": "local", "path": "./plugins/safetybolt" },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -10,6 +10,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tests/check.py
+      - run: python3 -m pip install duckdb==2.0.1
+      - run: python3 -m unittest discover -s tests -v
       - name: Install from a clean Codex profile
         run: |
           npm install --prefix "$RUNNER_TEMP/cli" @openai/codex@0.180.0
@@ -18,3 +20,10 @@ jobs:
           codex plugin marketplace add "$GITHUB_WORKSPACE"
           codex plugin add safetybolt@safetybolt
           codex mcp get safetybolt --json | jq -e '.enabled and .transport.url == "https://api.safety-bolt.com/mcp"'
+      - name: Validate Claude Code marketplace and plugin
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cli" @anthropic-ai/claude-code@2.1.357
+          export PATH="$RUNNER_TEMP/cli/node_modules/.bin:$PATH"
+          export CLAUDE_CONFIG_DIR="$(mktemp -d)"
+          claude plugin validate .
+          claude plugin validate plugins/safetybolt

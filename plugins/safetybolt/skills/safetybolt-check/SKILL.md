@@ -1,6 +1,6 @@
 ---
 name: safetybolt-check
-description: Verify SafetyBolt MCP read access or help when SafetyBolt sign-in fails or its tools are missing in Codex.
+description: Verify SafetyBolt MCP read access or help when SafetyBolt sign-in fails or its tools are missing in Codex or Claude Code.
 ---
 
 Answer in the user's language. Give the next action first on failure.
@@ -15,7 +15,7 @@ For a connection check, call SafetyBolt's `list_tenants` separately with
 failure. Do not fetch measurements.
 
 - If the plugin is installed but its tools are unavailable, **always give
-  the sign-in path first**, even without a 401. For example, “Open Settings →
+  the sign-in path first**, even without a 401. In Claude Code use `/mcp`. In Codex Desktop say “Open Settings →
   MCP servers and look for SafetyBolt. If Authenticate is shown, select it
   and finish signing in through your browser.” If the server is missing,
   check the plugin is enabled in this workspace. If already authenticated,
@@ -33,6 +33,8 @@ failure. Do not fetch measurements.
   Never claim both checks passed if either failed.
 
 ## Sign in
+
+In Claude Code, open `/mcp`, select the SafetyBolt plugin server and authenticate. Retry the check after sign-in. Use the Codex instructions below only in Codex.
 
 In the desktop app, open **Settings → MCP servers**, find **SafetyBolt** and
 select **Authenticate**. In the CLI, run `codex mcp login safetybolt` instead.

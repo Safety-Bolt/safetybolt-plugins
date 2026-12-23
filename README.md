@@ -88,6 +88,11 @@ changes. Select the sensor asset when following the sensor itself.
 Include current structural descendants for a group. Each job covers up to
 100 assets, 90 days and two million channel samples in one tenant.
 
+To stop an export, ask the agent to call cancel_measurement_export with
+the original tenantId and exportId. This revokes the link and releases quota.
+Stopping the host itself may leave the job running until its 15-minute deadline.
+Cancellation cannot recall data the client has received.
+
 Each Parquet row represents one channel sample. Group by asset_id, channel_id
 and unit. Use sample_at for UTC time, value for numbers and value_json for
 selected-frequency gamma. device_id identifies the source. recorded_asset_id

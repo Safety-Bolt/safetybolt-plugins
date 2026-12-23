@@ -34,6 +34,11 @@ If the host cannot safely use temporary links, use the dashboard export instead.
 4. Poll get_export_status using tenantId and exportId. Wait two seconds between
    polls while preparing, then back off to ten seconds. Stop on failed, denied,
    expiry or cancellation. On limit_exceeded choose a smaller batch.
+   If the user cancels or you abandon an active job, stop polling and call
+   cancel_measurement_export with the same tenantId and exportId from the
+   original session. Also cancel if you cannot safely fetch a ready URL.
+   Discard partial local files. Report if cancellation could not be confirmed.
+   A stopped host may prevent cleanup. Jobs expire within 15 minutes.
 5. On ready immediately fetch downloadUrl once. Only accept the exact HTTPS
    origin https://api.safety-bolt.com and path /api/v1/measurement-exports/{exportId}/download
    matching the issued UUID with only a key query of 64 lowercase hexadecimal

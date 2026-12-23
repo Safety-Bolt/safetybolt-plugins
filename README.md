@@ -60,9 +60,17 @@ public Claude Code client uses the localhost callback on port 8766. Ask
 `/safetybolt:safetybolt-check` to verify access. Use a recent Claude Code
 release. See [Claude Code OAuth setup](https://code.claude.com/docs/en/mcp).
 
-## Download observations
+## Analyze and download measurements
 
-Use a local project approved for storing customer data. Ask
+In a local project approved for customer data, try asking either client to plot a series.
+
+> Plot the last month of gamma for bolt A at 1259 Hz.
+
+The shared skill defaults to Parquet for analysis, charts and bulk reads.
+It uses the bolt asset across sensor changes and processes the file locally.
+Use history for spot checks or the latest reading.
+
+To invoke the skill explicitly, use
 `$safetybolt-download` in Codex or `/safetybolt:safetybolt-download` in Claude Code.
 
 > Download inductance and internal temperature from the bolts in flange A for

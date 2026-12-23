@@ -16,7 +16,7 @@ assert entry["source"]["source"] == "local"
 plugin = ROOT / entry["source"]["path"]
 manifest = read(plugin / ".codex-plugin/plugin.json")
 assert market["name"] == entry["name"] == manifest["name"] == "safetybolt"
-assert manifest["version"] == "0.3.0"
+assert manifest["version"] == "0.3.1"
 ui = manifest["interface"]
 assert ui["developerName"] == manifest["author"]["name"]
 assert ui["websiteURL"] == manifest["author"]["url"]
@@ -51,8 +51,17 @@ assert read(plugin / other["mcpServers"])["mcpServers"]["safetybolt"] == {
     "type": "http", "url": "https://api.safety-bolt.com/mcp",
     "oauth": {"clientId": "safetybolt-mcp-claude-code", "callbackPort": 8766},
 }
-assert (plugin / "skills/safetybolt-download/SKILL.md").read_text().startswith("---\nname: safetybolt-download\n")
+# Both clients must discover the same instructions, including the trigger text.
+for client in (manifest, other):
+    directory = plugin / client.get("skills", "./skills")
+    assert directory.resolve() == (plugin / "skills").resolve()
 download = (plugin / "skills/safetybolt-download/SKILL.md").read_text()
+assert download.startswith("---\nname: safetybolt-download\ndescription: ")
+metadata, instructions = download[4:].split("\n---\n", 1)
+for trigger in ("analysis", "visualization", "plots", "Parquet"):
+    assert trigger in metadata
+for guidance in ("get_channel_history", "get_asset_history", "spot checks", "sensor replacements", "verified file locally"):
+    assert guidance in instructions
 for item in ("list_assets", "list_export_channels", "includeDescendants", "create_measurement_export", "get_export_status", "cancel_measurement_export", "downloadUrl", "sha256", "bytes", "https://api.safety-bolt.com"):
     assert item in download
 assert "download.py" not in download

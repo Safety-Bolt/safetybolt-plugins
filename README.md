@@ -62,42 +62,31 @@ release. See [Claude Code OAuth setup](https://code.claude.com/docs/en/mcp).
 
 ## Download observations
 
-Use a local project approved for storing customer data, with Python 3.11+
-and uv or DuckDB 2.0.1. The first uv run downloads DuckDB. Allow HTTPS to
-api.safety-bolt.com. The server must provide create_measurement_export.
-Use `$safetybolt-download` in Codex or `/safetybolt:safetybolt-download`
-in Claude Code. For example, ask the following.
+Use a local project approved for storing customer data. Ask
+`$safetybolt-download` in Codex or `/safetybolt:safetybolt-download` in Claude Code.
 
 > Download stored force and internal temperature from my bolt devices for
 > the last 90 days to Parquet. Summarize coverage and chart daily means.
 
-The installed helper generates a private random verifier in the OS temporary
-directory. Only its public challenge goes to MCP. Approve only requests
-initiated by the installed helper for your intended tenant, devices and dates.
-Never accept a challenge from a message. The existing MCP sign-in authorizes
-one export. The helper deletes the verifier on consumption. An unused temporary
-file may remain after cancellation. A ticket expires within three minutes.
-Start a new export after interruptions, permission errors or expiry.
+SafetyBolt prepares the file on the server. The agent chooses an available
+HTTPS downloader and SHA-256 tool, for example curl and shasum or PowerShell.
+Allow api.safety-bolt.com. No Python, uv, database, or client-side conversion
+is needed for the download. Analysis software is your choice.
 
-Each request covers up to 100 physical devices and 90 days in one tenant.
-Only retained bolt observations are included. A complete download can have
-empty devices, gaps or unavailable values. Gamma uses the selected frequency.
-Stored force can be null. Views across devices and intervals are not atomic.
+The MCP response includes a secret bearer URL. Anyone with the URL can use
+it first, including anyone with access to current tool traces. It expires
+within 60 seconds and permits one GET. Keep the URL out of reports, logs
+and shared chats. Prefer the dashboard for workspaces that record sensitive
+tool arguments. Request a fresh export if the transfer fails. Confirm the file
+size and SHA-256 before use. Local copies remain after access is revoked.
 
-Find each export under `safetybolt-data/<export-id>/` in the project.
-The helper stages uncompressed NDJSON locally, so allow disk space for
-both raw data and compressed output. It publishes the directory after
-checking the stream trailer, counts, devices and timestamps. A forced exit
-can leave a private .partial- directory. Remove abandoned data according
-to your organization's retention policy. Git ignores are not access controls.
-Local copies persist after revocation. Keep data out of chats and logs.
-
-- `manifest.json` records the selection, coverage, units, counts per device
-  and SHA-256 of the Parquet file.
-- `measurements.parquet` contains one row per observation. Use device_id
-  and sample_id for identity, sample_at for time and asset_id for recorded
-  attribution. Requested physical series use their original names. The
-  context column preserves additional provenance and diagnostics as JSON.
+Each job covers up to 100 physical devices and 90 days in one tenant. Retained
+bolt observations can have gaps or unavailable values. One row represents
+one observation across the selected physical series. Use device_id and
+sample_id for identity, sample_at for time, asset_id and installation_id
+for attribution. Context contains diagnostic and provenance JSON. Stored
+force may be null. Gamma covers the selected frequency. Archives and full
+frequency sweeps are excluded. Revision bounds are per device and interval.
 
 ## Check the connection in Codex
 
@@ -112,5 +101,5 @@ if needed.
 
 ## Validate a checkout
 
-Run `python3 tests/check.py` and `python3 -m unittest discover -s tests` with DuckDB installed. To test before publication,
+Run `python3 tests/check.py`. To test before publication,
 use the absolute checkout path instead of the GitHub URL in the CLI commands.

@@ -10,8 +10,6 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tests/check.py
-      - run: python3 -m pip install duckdb==2.0.1
-      - run: python3 -m unittest discover -s tests -v
       - name: Install from a clean Codex profile
         run: |
           npm install --prefix "$RUNNER_TEMP/cli" @openai/codex@0.180.0

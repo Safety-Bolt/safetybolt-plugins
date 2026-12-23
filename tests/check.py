@@ -53,6 +53,6 @@ assert read(plugin / other["mcpServers"])["mcpServers"]["safetybolt"] == {
 }
 assert (plugin / "skills/safetybolt-download/SKILL.md").read_text().startswith("---\nname: safetybolt-download\n")
 download = (plugin / "skills/safetybolt-download/SKILL.md").read_text()
-for item in ("create_measurement_export", "get_export_status", "downloadUrl", "sha256", "bytes", "https://api.safety-bolt.com"):
+for item in ("list_assets", "list_export_channels", "includeDescendants", "create_measurement_export", "get_export_status", "downloadUrl", "sha256", "bytes", "https://api.safety-bolt.com"):
     assert item in download
 assert "download.py" not in download

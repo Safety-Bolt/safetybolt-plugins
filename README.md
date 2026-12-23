@@ -65,7 +65,7 @@ release. See [Claude Code OAuth setup](https://code.claude.com/docs/en/mcp).
 Use a local project approved for storing customer data. Ask
 `$safetybolt-download` in Codex or `/safetybolt:safetybolt-download` in Claude Code.
 
-> Download stored force and internal temperature from my bolt devices for
+> Download stored force and internal temperature from the bolts in flange A for
 > the last 90 days to Parquet. Summarize coverage and chart daily means.
 
 SafetyBolt prepares the file on the server. The agent chooses an available
@@ -80,13 +80,19 @@ and shared chats. Prefer the dashboard for workspaces that record sensitive
 tool arguments. Request a fresh export if the transfer fails. Confirm the file
 size and SHA-256 before use. Local copies remain after access is revoked.
 
-Each job covers up to 100 physical devices and 90 days in one tenant. Retained
-bolt observations can have gaps or unavailable values. One row represents
-one observation across the selected physical series. Use device_id and
-sample_id for identity, sample_at for time, asset_id and installation_id
-for attribution. Context contains diagnostic and provenance JSON. Stored
-force may be null. Gamma covers the selected frequency. Archives and full
-frequency sweeps are excluded. Revision bounds are per device and interval.
+Choose registered assets with list_assets and discover measurements with
+list_export_channels. Both asset-model:read and channel:read are required.
+A sensor asset follows its own channels across assignments. Installed channels
+of a measured asset follow stored attribution across sensor replacements.
+Include current structural descendants for a group. Each job covers up to
+100 assets, 90 days and two million channel samples in one tenant.
+
+Each Parquet row represents one channel sample. Group by asset_id, channel_id
+and unit. Use sample_at for UTC time, value for numbers and value_json for
+selected-frequency gamma. device_id identifies the source. recorded_asset_id
+and installation_id preserve original attribution where available. The same
+sample_id may appear on several channels and on both a sensor and a target.
+Missing values stay null. Archives, state history and full sweeps are excluded.
 
 ## Check the connection in Codex
 

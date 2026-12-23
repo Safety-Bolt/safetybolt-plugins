@@ -16,7 +16,7 @@ assert entry["source"]["source"] == "local"
 plugin = ROOT / entry["source"]["path"]
 manifest = read(plugin / ".codex-plugin/plugin.json")
 assert market["name"] == entry["name"] == manifest["name"] == "safetybolt"
-assert manifest["version"] == "0.3.2"
+assert manifest["version"] == "0.3.3"
 ui = manifest["interface"]
 assert ui["developerName"] == manifest["author"]["name"]
 assert ui["websiteURL"] == manifest["author"]["url"]
@@ -67,3 +67,17 @@ for item in ("list_assets", "list_export_channels", "includeDescendants", "creat
 for field in ("list_channels", "devices[].deviceId", "deviceAssetId", "installedOn.assetId", "installedOn.name"):
     assert field in instructions
 assert "download.py" not in download
+
+# Keep the download instructions aligned with the release in both manifests.
+agent = f"SafetyBolt-Export/{manifest['version']}"
+assert agent in (ROOT / "README.md").read_text()
+prepare, order = instructions.split("3. Call create_measurement_export", 1)
+for option in ("curl.exe", "curl", f"--user-agent {agent}", "--config -", "--output", "--write-out"):
+    assert option in prepare
+polling, transfer = order.split("5. On ready", 1)
+for delay in (3, 5, 10, 15):
+    assert f"{delay} seconds" in polling
+for rule in ("get_export_status", "preparing", "cancel_measurement_export"):
+    assert rule in polling
+for rule in ("single GET", "HTTP 200", "HTTP 403", "Never reuse a link", "expiresAt"):
+    assert rule in transfer

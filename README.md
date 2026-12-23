@@ -80,8 +80,15 @@ To invoke the skill explicitly, use
 > Download inductance and internal temperature from the bolts in flange A for
 > the last 90 days to Parquet. Summarize coverage and chart daily means.
 
-SafetyBolt prepares the file on the server. The agent chooses an available
-HTTPS downloader and SHA-256 tool, for example curl and shasum or PowerShell.
+SafetyBolt prepares the file on the server. Before ordering, the skill
+prepares the download and checks for a SHA-256 utility. It prefers `curl.exe`
+on Windows and `curl` on macOS and Linux. All downloaders should identify
+themselves with `SafetyBolt-Export/0.3.3`. A default Python urllib request
+may receive HTTP 403. Check the client and permissions before ordering again.
+
+The first status check runs after 3 seconds. While the file is preparing,
+the delays increase to 5, 10 and then 15 seconds. The first ready response
+starts the link lifetime. The agent downloads immediately.
 Allow api.safety-bolt.com. No Python, uv, database, or client-side conversion
 is needed for the download. Analysis software is your choice.
 

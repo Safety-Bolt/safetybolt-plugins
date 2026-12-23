@@ -1,6 +1,6 @@
 ---
 name: safetybolt-download
-description: Use for SafetyBolt measurement analysis, visualization, plots, graphs, trends, statistics, comparisons, bulk reads and downloads in Codex or Claude Code. Default to local Parquet export even when the user only asks for a chart.
+description: Use for SafetyBolt sensor and asset measurement analysis, visualization, plots, graphs, trends, statistics, comparisons, bulk reads and downloads in Codex or Claude Code. Default to local Parquet export even when the user only asks for a chart.
 ---
 
 Answer in the user's language. For analysis or visualization, start with export
@@ -22,13 +22,24 @@ Anyone with the link can use it first. Never share, display or persist it.
 If the host cannot safely use temporary links, use the dashboard export instead.
 
 1. Use list_tenants for both asset-model:read and channel:read. Select a tenant
-   in both lists. Use list_assets with pagination and list_asset_relations to
-   resolve names. Clarify ambiguous scope. Always select registered asset UUIDs.
-   Default to the measured asset. For a bolt's history, select the bolt UUID
-   and its installed channels across all sensor replacements. Use the recorded
-   attribution at measurement time. Never restrict that history to the current
-   sensor or installation. Choose a sensor asset only when the user asks to
-   follow that sensor across assignments.
+   in both lists. Resolve the requested scope before selecting export channels.
+
+   - For a sensor ID, call list_channels with tenantId and the exact deviceId.
+     Match devices[].deviceId. For “plot temperature for sensor X” use its
+     deviceAssetId in assetIds, even if installedOn is null. This follows
+     the sensor across assignments. Never pass a deviceId as an asset UUID.
+   - For “the bolt currently connected to sensor X” use installedOn.assetId.
+     Use installedOn.name for confirmation. A current link cannot identify
+     what the sensor measured in the past.
+   - For a named bolt or other asset, use list_assets with pagination and
+     list_asset_relations to resolve names. Select the measured asset and its
+     installed channels across sensor replacements. Preserve recorded
+     attribution at measurement time. Never restrict bolt history to the
+     current sensor or installation.
+   - If the required mapping is absent, check tenant and permissions.
+     Clarify unresolved or ambiguous scope. Never guess from a similar name,
+     silently switch assets or use paginated history as a workaround.
+
    Use includeDescendants only when the user wants the current structural subtree.
    Call list_export_channels with tenantId, assetIds and includeDescendants.
    Use only returned channel IDs, including installed. prefixes. If a requested

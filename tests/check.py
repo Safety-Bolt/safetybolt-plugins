@@ -16,7 +16,7 @@ assert entry["source"]["source"] == "local"
 plugin = ROOT / entry["source"]["path"]
 manifest = read(plugin / ".codex-plugin/plugin.json")
 assert market["name"] == entry["name"] == manifest["name"] == "safetybolt"
-assert manifest["version"] == "0.3.1"
+assert manifest["version"] == "0.3.2"
 ui = manifest["interface"]
 assert ui["developerName"] == manifest["author"]["name"]
 assert ui["websiteURL"] == manifest["author"]["url"]
@@ -64,4 +64,6 @@ for guidance in ("get_channel_history", "get_asset_history", "spot checks", "sen
     assert guidance in instructions
 for item in ("list_assets", "list_export_channels", "includeDescendants", "create_measurement_export", "get_export_status", "cancel_measurement_export", "downloadUrl", "sha256", "bytes", "https://api.safety-bolt.com"):
     assert item in download
+for field in ("list_channels", "devices[].deviceId", "deviceAssetId", "installedOn.assetId", "installedOn.name"):
+    assert field in instructions
 assert "download.py" not in download

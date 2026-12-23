@@ -1,0 +1,4 @@
+interface:
+  display_name: "SafetyBolt connection check"
+  short_description: "Check access to SafetyBolt assets and channels"
+  default_prompt: "Use $safetybolt-check to verify my SafetyBolt connection."

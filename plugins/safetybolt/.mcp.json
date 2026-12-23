@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "safetybolt": {
+      "type": "http",
+      "url": "https://api.safety-bolt.com/mcp",
+      "scopes": ["mcp:read", "offline_access"],
+      "oauth": {
+        "client_id": "safetybolt-mcp-codex",
+        "callback_url": "http://127.0.0.1:8765/callback",
+        "callback_port": 8765
+      }
+    }
+  }
+}

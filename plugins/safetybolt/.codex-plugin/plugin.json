@@ -1,0 +1,12 @@
+{
+  "name": "safetybolt",
+  "version": "0.1.0",
+  "description": "Read SafetyBolt installations, measurement history and alarms with your existing account.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "SafetyBolt",
+    "shortDescription": "Explore installations and measurements in Codex",
+    "defaultPrompt": ["Check my SafetyBolt connection."]
+  }
+}

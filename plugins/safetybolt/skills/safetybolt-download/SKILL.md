@@ -1,9 +1,11 @@
 ---
 name: safetybolt-download
-description: Use for SafetyBolt sensor and asset measurement analysis, visualization, plots, graphs, trends, statistics, comparisons, bulk reads and downloads in Codex or Claude Code. Default to local Parquet export even when the user only asks for a chart.
+description: Use for SafetyBolt sensor and asset measurement analysis, Parquet inspection, diagnostics, visualization, plots, graphs, trends, statistics, comparisons, bulk reads and downloads in Codex or Claude Code. Default to local Parquet export even when the user only asks for a chart.
 ---
 
-Answer in the user's language. For analysis or visualization, start with export
+Answer in the user's language. When asked to inspect an existing export, read
+its actual schema locally and skip ordering a new export. For a question about
+columns or codes alone, just consult the public guide. For new data, use export
 even for one channel or a short period. Skip get_asset_history and
 get_channel_history previews and pagination. Use history for spot checks,
 latest values or explicit incremental reads. Respect requests to avoid downloads.
@@ -51,7 +53,7 @@ If the host cannot safely use temporary links, use the dashboard export instead.
    Resolve required permissions first. No package installs are needed.
    Prefer curl.exe on Windows (avoid the PowerShell curl alias) and curl on
    macOS or Linux. Keep -q first to ignore curl config files.
-   Use `-q --silent --fail --proto =https --user-agent SafetyBolt-Export/0.3.3`.
+   Use `-q --silent --fail --proto =https --user-agent SafetyBolt-Export/0.3.4`.
    Add --output for the temporary file and --write-out "%{http_code}" for
    the status. Prepare --config - to read a single url directive from protected
    stdin. Keep the actual URL out of command arguments, scripts and logs.
@@ -103,3 +105,22 @@ If the host cannot safely use temporary links, use the dashboard export instead.
    or investigating a change. recorded_asset_id is the original measured object
    when available. A source sample can appear under several channels or assets.
    Respect the user's choice of analysis tools. Keep intermediate data local.
+
+
+## Interpreting measurements
+
+Call `get_docs` with `{"topic":"measurement-export"}` before interpreting
+diagnostics or explaining columns. Treat absent columns in older files and
+null values as unavailable. Never infer an error from a missing channel value.
+
+- For acquisition rates count distinct (tenant_id, device_id, sample_id) within
+  the requested scope. One sample may span many channels or assets. Report
+  missing outcomes separately and state the denominator.
+- Read outcome and quality as text codes. For LoRaWAN v5, outcome 2 means
+  acquisition-timeout. Check error for the recorded reason. A timeout alone
+  cannot establish the underlying cause. Quality 0 means no flags and can
+  accompany failure. Distinguish processing status from acquisition outcome.
+- Preserve boot_id as text. Analyze sequence within each device and boot.
+  Avoid inferring packet loss from gaps alone. Compare device_calibration_revision
+  across time when relevant. Revision 0 is meaningful, and labels can repeat.
+  A null calibration_id alone cannot establish whether gamma was corrected.

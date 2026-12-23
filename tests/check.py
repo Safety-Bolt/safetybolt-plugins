@@ -16,7 +16,7 @@ assert entry["source"]["source"] == "local"
 plugin = ROOT / entry["source"]["path"]
 manifest = read(plugin / ".codex-plugin/plugin.json")
 assert market["name"] == entry["name"] == manifest["name"] == "safetybolt"
-assert manifest["version"] == "0.3.3"
+assert manifest["version"] == "0.3.4"
 ui = manifest["interface"]
 assert ui["developerName"] == manifest["author"]["name"]
 assert ui["websiteURL"] == manifest["author"]["url"]
@@ -81,3 +81,7 @@ for rule in ("get_export_status", "preparing", "cancel_measurement_export"):
     assert rule in polling
 for rule in ("single GET", "HTTP 200", "HTTP 403", "Never reuse a link", "expiresAt"):
     assert rule in transfer
+
+for guidance in ('get_docs', '{"topic":"measurement-export"}', 'device_calibration_revision',
+                 'boot_id', 'sequence', 'error', 'tenant_id, device_id, sample_id', 'acquisition-timeout'):
+    assert guidance in instructions

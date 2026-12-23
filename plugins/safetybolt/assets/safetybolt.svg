@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>SafetyBolt</title>
+  <rect width="128" height="128" rx="28" fill="#214A80"/>
+  <g fill="none" stroke-width="10" stroke-linejoin="round">
+    <path stroke="#75C9F4" d="M34 41h22q7 0 11 7l11 19q4 7 0 14L67 100q-4 7-11 7H34q-7 0-11-7L12 81q-4-7 0-14l11-19q4-7 11-7Z" transform="translate(2 -1)"/>
+    <path stroke="#FFF" d="M72 21h22q7 0 11 7l11 19q4 7 0 14l-11 19q-4 7-11 7H72q-7 0-11-7L50 61q-4-7 0-14l11-19q4-7 11-7Z" transform="translate(-2 1)"/>
+    <path stroke="#75C9F4" d="M41 40h17q7 0 11 7l6 10"/>
+  </g>
+</svg>

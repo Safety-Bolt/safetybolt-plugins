@@ -16,7 +16,15 @@ assert entry["source"]["source"] == "local"
 plugin = ROOT / entry["source"]["path"]
 manifest = read(plugin / ".codex-plugin/plugin.json")
 assert market["name"] == entry["name"] == manifest["name"] == "safetybolt"
-assert manifest["version"] == "0.2.0"
+assert manifest["version"] == "0.2.1"
+ui = manifest["interface"]
+assert ui["developerName"] == manifest["author"]["name"]
+assert ui["websiteURL"] == manifest["author"]["url"]
+assert ui["category"] == entry["category"]
+for key in ("logo", "composerIcon"):
+    icon = (plugin / ui[key]).resolve()
+    assert icon.is_relative_to(plugin.resolve())
+    assert icon.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
 skill = plugin / manifest["skills"] / "safetybolt-check" / "SKILL.md"
 assert skill.read_text().startswith("---\nname: safetybolt-check\ndescription: ")
 assert read(plugin / manifest["mcpServers"]) == {

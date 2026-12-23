@@ -1,6 +1,6 @@
 {
   "name": "safetybolt",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Explore bolted connections, analyze and plot measurements locally with Parquet and review alarms. Open the getting-started guide without signing in, or connect your SafetyBolt account for read-only access to your installations.",
   "skills": "./skills/",
   "mcpServers": "./codex.mcp.json",

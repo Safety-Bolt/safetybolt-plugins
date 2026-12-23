@@ -67,7 +67,11 @@ In a local project approved for customer data, try asking either client to plot 
 > Plot the last month of gamma for bolt A at 1259 Hz.
 
 The shared skill defaults to Parquet for analysis, charts and bulk reads.
-It uses the bolt asset across sensor changes and processes the file locally.
+For a bolt, it follows the bolt across sensor changes. For a sensor ID, it
+looks up the sensor asset with `list_channels` and follows that sensor across
+assignments, even when it has no current installation. Ask for the bolt
+currently connected to that sensor to select its current target instead.
+Both lookups require channel and asset read access in the same tenant.
 Use history for spot checks or the latest reading.
 
 To invoke the skill explicitly, use

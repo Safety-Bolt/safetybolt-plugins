@@ -65,7 +65,7 @@ release. See [Claude Code OAuth setup](https://code.claude.com/docs/en/mcp).
 Use a local project approved for storing customer data. Ask
 `$safetybolt-download` in Codex or `/safetybolt:safetybolt-download` in Claude Code.
 
-> Download stored force and internal temperature from the bolts in flange A for
+> Download inductance and internal temperature from the bolts in flange A for
 > the last 90 days to Parquet. Summarize coverage and chart daily means.
 
 SafetyBolt prepares the file on the server. The agent chooses an available
@@ -82,8 +82,9 @@ size and SHA-256 before use. Local copies remain after access is revoked.
 
 Choose registered assets with list_assets and discover measurements with
 list_export_channels. Both asset-model:read and channel:read are required.
-A sensor asset follows its own channels across assignments. Installed channels
-of a measured asset follow stored attribution across sensor replacements.
+For a bolt, select the bolt asset and follow its installed channels across
+sensor replacements. Keep installation_id and device_asset_id for tracing
+changes. Select the sensor asset when following the sensor itself.
 Include current structural descendants for a group. Each job covers up to
 100 assets, 90 days and two million channel samples in one tenant.
 

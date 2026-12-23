@@ -7,7 +7,9 @@ Answer in the user's language. Give the next action first on failure.
 Never request credentials, tokens or callback URLs. Omit raw protocol errors
 and tenant identifiers unless the user requests non-sensitive details.
 
-If the user asks where to sign in, give the steps below immediately.
+For the public getting-started guide, call `get_docs` without arguments.
+Reading the guide only verifies public access. If the user asks where to
+sign in, give the steps below immediately.
 For a connection check, call SafetyBolt's `list_tenants` separately with
 `operation` set to `asset-model:read` and `channel:read`. Stop on a sign-in
 failure. Do not fetch measurements.
@@ -19,8 +21,10 @@ failure. Do not fetch measurements.
   check the plugin is enabled in this workspace. If already authenticated,
   check the server list with `/mcp`. Retry in a new session. Missing tools
   alone do not establish the cause.
-- For a 401, invalid token or explicit login request, explain that SafetyBolt
-  needs sign-in and give the steps below. Do not retry until sign-in completes.
+- On a sign-in request (including a tool error with `mcp/www_authenticate`),
+  a 401 or an invalid token, explain that data access needs sign-in. Use
+  the client’s Connect prompt if offered, otherwise give the steps below.
+  Do not retry until sign-in completes.
 - For a 403, report denied access and suggest checking the account and
   permissions with the administrator. For timeouts or other failures,
   explain what failed and suggest retrying later. Do not assume a login issue.

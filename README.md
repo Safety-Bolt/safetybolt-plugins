@@ -12,10 +12,12 @@ with their own account and sees data according to their current permissions.
    reviewed commit for a fixed version. During PR review, select the PR branch.
 3. Review the plugin and make it available to the intended members.
 4. In the desktop app, install **SafetyBolt** from the workspace catalog.
-5. **Sign in before the first check.** If the plugin offers **Connect**, use it.
+5. In a new session, ask for the getting-started guide with `get_docs`.
+   This public tool needs no sign-in. To test data access, run `$safetybolt-check`.
+   If the plugin offers **Connect**, use it.
    Otherwise open **Settings → MCP servers** in the desktop app and select
    **Authenticate** next to **SafetyBolt**. Complete sign-in in your browser.
-6. Start a new Codex session and run `$safetybolt-check`.
+6. After signing in, start a new Codex session and rerun `$safetybolt-check`.
 
 If the plugin is installed but its tools are unavailable, check **Settings →
 MCP servers → SafetyBolt** first. If you see **Authenticate**, complete step 5.

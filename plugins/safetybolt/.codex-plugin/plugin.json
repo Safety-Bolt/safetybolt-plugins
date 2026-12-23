@@ -1,12 +1,15 @@
 {
   "name": "safetybolt",
-  "version": "0.1.1",
-  "description": "Before first use, open Settings → MCP servers and select Authenticate for SafetyBolt. Sign in to read installations, measurement history and alarms.",
+  "version": "0.2.0",
+  "description": "Read the getting-started guide without signing in. Connect your account to explore installations, measurement history and alarms.",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "SafetyBolt",
-    "shortDescription": "Sign in via Settings → MCP servers → SafetyBolt → Authenticate",
-    "defaultPrompt": ["Check my SafetyBolt connection. If tools are unavailable, show me how to check sign-in in Settings → MCP servers."]
+    "shortDescription": "Explore SafetyBolt and connect for read-only access",
+    "defaultPrompt": [
+      "Check my SafetyBolt connection.",
+      "Show the public SafetyBolt getting-started guide using get_docs."
+    ]
   }
 }

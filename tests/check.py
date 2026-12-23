@@ -16,7 +16,7 @@ assert entry["source"]["source"] == "local"
 plugin = ROOT / entry["source"]["path"]
 manifest = read(plugin / ".codex-plugin/plugin.json")
 assert market["name"] == entry["name"] == manifest["name"] == "safetybolt"
-assert manifest["version"] == "0.1.1"
+assert manifest["version"] == "0.2.0"
 skill = plugin / manifest["skills"] / "safetybolt-check" / "SKILL.md"
 assert skill.read_text().startswith("---\nname: safetybolt-check\ndescription: ")
 assert read(plugin / manifest["mcpServers"]) == {

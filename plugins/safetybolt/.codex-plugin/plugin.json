@@ -1,7 +1,7 @@
 {
   "name": "safetybolt",
-  "version": "0.3.0",
-  "description": "Explore bolted connections, export measurements to local Parquet files and review alarms. Open the getting-started guide without signing in, or connect your SafetyBolt account for read-only access to your installations.",
+  "version": "0.3.1",
+  "description": "Explore bolted connections, analyze and plot measurements locally with Parquet and review alarms. Open the getting-started guide without signing in, or connect your SafetyBolt account for read-only access to your installations.",
   "skills": "./skills/",
   "mcpServers": "./codex.mcp.json",
   "interface": {
@@ -9,10 +9,10 @@
     "shortDescription": "Bolt measurements and alarms",
     "defaultPrompt": [
       "Check my connection.",
-      "Download measurements for local analysis.",
+      "Plot the last month of bolt measurements.",
       "Which alarms are active?"
     ],
-    "longDescription": "Explore bolted connections, export measurements to local Parquet files and review alarms. Open the getting-started guide without signing in, or connect your SafetyBolt account for read-only access to your installations.",
+    "longDescription": "Explore bolted connections, analyze and plot measurements locally with Parquet and review alarms. Open the getting-started guide without signing in, or connect your SafetyBolt account for read-only access to your installations.",
     "developerName": "SafetyBolt",
     "category": "Productivity",
     "capabilities": [

@@ -6,7 +6,7 @@
     {
       "name": "safetybolt",
       "source": "./plugins/safetybolt",
-      "description": "Explore SafetyBolt installations, download bolt measurements and review alarms."
+      "description": "Explore SafetyBolt installations, analyze and plot bolt measurements and review alarms."
     }
   ]
 }

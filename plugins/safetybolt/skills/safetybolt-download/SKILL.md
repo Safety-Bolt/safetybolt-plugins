@@ -1,10 +1,22 @@
 ---
 name: safetybolt-download
-description: Download SafetyBolt asset measurements as server-generated Parquet files directly into an approved local analysis project in Codex or Claude Code.
+description: Use for SafetyBolt measurement analysis, visualization, plots, graphs, trends, statistics, comparisons, bulk reads and downloads in Codex or Claude Code. Default to local Parquet export even when the user only asks for a chart.
 ---
 
-Answer in the user's language. Use the installed SafetyBolt MCP tools. Work only in
-a local directory the user has approved for customer data. Keep raw rows out of
+Answer in the user's language. For analysis or visualization, start with export
+even for one channel or a short period. Skip get_asset_history and
+get_channel_history previews and pagination. Use history for spot checks,
+latest values or explicit incremental reads. Respect requests to avoid downloads.
+If export is unavailable or the requested data needs a full sweep, explain the
+limitation and agree on a bounded alternative before reading history.
+
+For example, “Plot last month's gamma for bolt A at 1259 Hz” means export the
+bolt's selected gamma, filter by frequency locally and plot the result.
+If the frequency is absent, report the gap. Never substitute another frequency.
+
+Use the installed SafetyBolt MCP tools. Work only in a local directory
+the user has approved for customer data. If unclear, ask
+where the file may be stored before creating the export. Keep raw rows out of
 the conversation. The signed-in user is authorizing a short-lived bearer link.
 Anyone with the link can use it first. Never share, display or persist it.
 If the host cannot safely use temporary links, use the dashboard export instead.
@@ -53,6 +65,9 @@ If the host cannot safely use temporary links, use the dashboard export instead.
    files on failure. A spent link requires a new export. Do not fall back to
    paging data through the agent. Report file path, observations, period, selected
    assets, channels and any incomplete batches. Nulls or empty results do not prove an outage.
+7. For analysis or visualization, read the verified file locally with an available
+   Parquet reader and produce the requested statistics or chart. Return the
+   result and artifact path. For a download alone, stop after verification.
    Each row represents one asset channel sample. For ordinary asset analysis,
    group by asset_id, channel_id and unit, ordered by sample_at. Keep a single
    time series across sensor changes. Preserve gaps and simultaneous readings.
@@ -61,4 +76,4 @@ If the host cannot safely use temporary links, use the dashboard export instead.
    calibration_id as traceability metadata. Split by these only when requested
    or investigating a change. recorded_asset_id is the original measured object
    when available. A source sample can appear under several channels or assets.
-   Let the user choose how to process the file. Use local aggregates for analysis.
+   Respect the user's choice of analysis tools. Keep intermediate data local.

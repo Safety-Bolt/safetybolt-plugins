@@ -1,8 +1,8 @@
 {
   "name": "safetybolt",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "icon": "./assets/safetybolt.png",
   "mcpServers": "./claude.mcp.json",
-  "description": "Explore installations, export bolt observations to local Parquet files and review alarms.",
+  "description": "Explore installations, analyze and plot bolt measurements locally with Parquet and review alarms.",
   "author": { "name": "SafetyBolt", "url": "https://www.safety-bolt.com/" }
 }

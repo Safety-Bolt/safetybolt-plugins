@@ -83,7 +83,7 @@ To invoke the skill explicitly, use
 SafetyBolt prepares the file on the server. Before ordering, the skill
 prepares the download and checks for a SHA-256 utility. It prefers `curl.exe`
 on Windows and `curl` on macOS and Linux. All downloaders should identify
-themselves with `SafetyBolt-Export/0.3.3`. A default Python urllib request
+themselves with `SafetyBolt-Export/0.3.4`. A default Python urllib request
 may receive HTTP 403. Check the client and permissions before ordering again.
 
 The first status check runs after 3 seconds. While the file is preparing,
@@ -118,6 +118,19 @@ selected-frequency gamma. device_id identifies the source. recorded_asset_id
 and installation_id preserve original attribution where available. The same
 sample_id may appear on several channels and on both a sensor and a target.
 Missing values stay null. Archives, state history and full sweeps are excluded.
+
+## Inspect an export
+
+Ask either client to explain the file or call `get_docs` with
+`{"topic":"measurement-export"}` for the public Parquet column and code guide.
+In `asset-channel-sample-v2`, check `channel_has_value` for presence and
+`channel_quality` for any assessment specific to that reading. Keep available
+temperatures even when gamma failed. The previous `status`, `outcome` and
+`quality` columns now have a `measurement_` prefix. They and `measurement_error`
+describe the event. Optional source metadata includes `device_calibration_revision`,
+`boot_id` and `sequence`.
+Count distinct samples per device when comparing acquisition outcomes
+across channels. For example, one failed reading on five channels counts once.
 
 ## Check the connection in Codex
 

@@ -113,14 +113,23 @@ Call `get_docs` with `{"topic":"measurement-export"}` before interpreting
 diagnostics or explaining columns. Treat absent columns in older files and
 null values as unavailable. Never infer an error from a missing channel value.
 
+- For channel plots and coverage use channel_has_value. Zero is present.
+  A gamma object with only frequency metadata has no reading. Keep available
+  temperatures even when gamma failed. Never drop a whole event based on
+  measurement_status, measurement_outcome, measurement_error or measurement_quality.
+- Interpret channel_quality only for the individual value. Null means missing
+  or unassessed. Report flagged values separately when relevant. Never treat
+  a missing flag assessment as a failure or proof of quality.
 - For acquisition rates count distinct (tenant_id, device_id, sample_id) within
-  the requested scope. One sample may span many channels or assets. Report
-  missing outcomes separately and state the denominator.
-- Read outcome and quality as text codes. For LoRaWAN v5, outcome 2 means
-  acquisition-timeout. Check error for the recorded reason. A timeout alone
-  cannot establish the underlying cause. Quality 0 means no flags and can
-  accompany failure. Distinguish processing status from acquisition outcome.
+  scope. Report missing outcomes separately and state the denominator.
+  measurement_status describes processing. For LoRaWAN v5, measurement_outcome
+  "2" means acquisition-timeout. Check measurement_error for the recorded
+  reason. A timeout alone cannot identify the cause. measurement_quality "0"
+  means no aggregate flags and can accompany failure.
+- In older files status, outcome and quality are measurement-level fields.
+  Check value or actual components of value_json for presence. Do not derive
+  channel flags from the aggregate.
 - Preserve boot_id as text. Analyze sequence within each device and boot.
   Avoid inferring packet loss from gaps alone. Compare device_calibration_revision
-  across time when relevant. Revision 0 is meaningful, and labels can repeat.
+  across electrical readings when relevant. Revision 0 is meaningful, and labels can repeat.
   A null calibration_id alone cannot establish whether gamma was corrected.

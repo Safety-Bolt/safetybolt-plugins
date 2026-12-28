@@ -123,8 +123,12 @@ Missing values stay null. Archives, state history and full sweeps are excluded.
 
 Ask either client to explain the file or call `get_docs` with
 `{"topic":"measurement-export"}` for the public Parquet column and code guide.
-Exports can include `error`, `device_calibration_revision`, `boot_id` and
-`sequence`. These fields are nullable. Older files may lack them.
+In `asset-channel-sample-v2`, check `channel_has_value` for presence and
+`channel_quality` for any assessment specific to that reading. Keep available
+temperatures even when gamma failed. The previous `status`, `outcome` and
+`quality` columns now have a `measurement_` prefix. They and `measurement_error`
+describe the event. Optional source metadata includes `device_calibration_revision`,
+`boot_id` and `sequence`.
 Count distinct samples per device when comparing acquisition outcomes
 across channels. For example, one failed reading on five channels counts once.
 

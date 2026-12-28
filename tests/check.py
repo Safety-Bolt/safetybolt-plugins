@@ -83,5 +83,6 @@ for rule in ("single GET", "HTTP 200", "HTTP 403", "Never reuse a link", "expire
     assert rule in transfer
 
 for guidance in ('get_docs', '{"topic":"measurement-export"}', 'device_calibration_revision',
-                 'boot_id', 'sequence', 'error', 'tenant_id, device_id, sample_id', 'acquisition-timeout'):
+                 'channel_has_value', 'channel_quality', 'measurement_status', 'measurement_quality',
+                 'measurement_outcome', 'measurement_error', 'boot_id', 'sequence', 'tenant_id, device_id, sample_id', 'acquisition-timeout'):
     assert guidance in instructions
